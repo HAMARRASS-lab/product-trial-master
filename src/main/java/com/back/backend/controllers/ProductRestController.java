@@ -6,6 +6,7 @@ import com.back.backend.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -36,22 +37,26 @@ public class ProductRestController {
     }
 
     @PutMapping("/productInvenStatus/{id}")
+    @PreAuthorize("hasAuthority('SCOPE_USER')")
     public Product updateProductByInventoryStatus(@RequestParam InventoryStatus inventoryStatus, @PathVariable Long id) {
        return productService.updateProductByInventoryStatus(inventoryStatus, id);
     }
 
 
     @GetMapping("/products/{id}")
+
     public Product getProductById(Long id) {
        return productService.getProductById(id);
     }
 
-    @DeleteMapping
+    @DeleteMapping("/deleteProduct")
+    @PreAuthorize("hasAuthority('SCOPE_USER')")
     public void deleteProductById(Long id) {
         productService.deleteProductById(id);
     }
 
-    @PostMapping
+    @PostMapping("/addProduct")
+    @PreAuthorize("hasAuthority('SCOPE_USER')")
     public Product addProduct(@RequestBody Product product) {
         return productService.addProduct(product);
     }
@@ -64,6 +69,7 @@ public class ProductRestController {
 
 
     @PutMapping("/products/{id}")
+    @PreAuthorize("hasAuthority('SCOPE_USER')")
     public ResponseEntity<Product> updateProduct(@PathVariable Long id, @RequestBody Product productDetails) {
         Product updatedProduct = productService.updateProduct(id, productDetails);
         return updatedProduct != null ? ResponseEntity.ok(updatedProduct) : ResponseEntity.notFound().build();

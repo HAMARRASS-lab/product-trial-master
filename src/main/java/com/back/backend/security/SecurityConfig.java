@@ -40,7 +40,7 @@ public class SecurityConfig {
         PasswordEncoder passwordEncoder = passwordEncoder();
         return new InMemoryUserDetailsManager(
                 User.withUsername("user1").password(passwordEncoder.encode("1234")).authorities("USER").build(),
-                User.withUsername("user2").password(passwordEncoder.encode("1234")).authorities("ADMIN", "USER").build()
+                User.withUsername("admin@admin.com").password(passwordEncoder.encode("1234")).authorities("ADMIN", "USER").build()
         );
     }
 
@@ -57,7 +57,7 @@ public class SecurityConfig {
                 //.authorizeHttpRequests(ar -> ar.requestMatchers("/auth/**").permitAll())
                 .authorizeHttpRequests(ar->ar.requestMatchers("/auth/login/**").permitAll())
                 .authorizeHttpRequests(ar -> ar.anyRequest().authenticated())
-               // .httpBasic(Customizer.withDefaults())
+                //.httpBasic(Customizer.withDefaults())
                 .oauth2ResourceServer(oa -> oa.jwt(Customizer.withDefaults()))
                 .build();
     }

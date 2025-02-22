@@ -14,12 +14,10 @@ import java.io.IOException;
 import java.util.List;
 
 
-
 @RestController
 @CrossOrigin("*")
 @RequestMapping("/api")
 public class ProductRestController {
-
 
 
     @Autowired
@@ -39,14 +37,14 @@ public class ProductRestController {
     @PutMapping("/productInvenStatus/{id}")
     @PreAuthorize("hasAuthority('SCOPE_USER')")
     public Product updateProductByInventoryStatus(@RequestParam InventoryStatus inventoryStatus, @PathVariable Long id) {
-       return productService.updateProductByInventoryStatus(inventoryStatus, id);
+        return productService.updateProductByInventoryStatus(inventoryStatus, id);
     }
 
 
     @GetMapping("/products/{id}")
 
     public Product getProductById(Long id) {
-       return productService.getProductById(id);
+        return productService.getProductById(id);
     }
 
     @DeleteMapping("/deleteProduct")
@@ -63,9 +61,8 @@ public class ProductRestController {
 
     @PostMapping(path = "/PostImgForProductId", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public Product addProductImage(@RequestParam MultipartFile file, @RequestParam Long productId) throws IOException {
-       return productService.addProductImage(file, productId);
+        return productService.addProductImage(file, productId);
     }
-
 
 
     @PutMapping("/products/{id}")

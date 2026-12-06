@@ -1,0 +1,58 @@
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="login-icon"><i class="pi pi-user"></i></div>
+      <h1>{{ mode() === 'login' ? 'Connexion' : 'Créer un compte' }}</h1>
+      <p>
+        {{ mode() === 'login'
+          ? 'Connectez-vous pour accéder à la boutique.'
+          : 'Inscrivez-vous en quelques secondes.' }}
+      </p>
+    </div>
+
+    @if (expired && mode() === 'login') {
+      <div class="notice"><i class="pi pi-clock"></i> Votre session a expiré, veuillez vous reconnecter.</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="login-form">
+      @if (mode() === 'register') {
+        <div class="form-group">
+          <label for="username">Nom d'utilisateur</label>
+          <input id="username" type="text" formControlName="username" placeholder="jdupont" autocomplete="username">
+        </div>
+      }
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" placeholder="vous@exemple.com" autocomplete="email"
+               [class.invalid]="form.controls.email.invalid && form.controls.email.touched">
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input id="password" type="password" formControlName="password" placeholder="••••••••"
+               [attr.autocomplete]="mode() === 'login' ? 'current-password' : 'new-password'"
+               [class.invalid]="form.controls.password.invalid && form.controls.password.touched">
+      </div>
+
+      @if (error()) {
+        <div class="error"><i class="pi pi-exclamation-circle"></i> {{ error() }}</div>
+      }
+
+      <button type="submit" class="submit-button" [disabled]="loading()">
+        @if (loading()) {
+          <i class="pi pi-spin pi-spinner"></i>
+        }
+        {{ mode() === 'login' ? 'Se connecter' : "S'inscrire" }}
+      </button>
+    </form>
+
+    <button type="button" class="switch-mode" (click)="toggleMode()">
+      {{ mode() === 'login' ? "Pas de compte ? Créer un compte" : 'Déjà inscrit ? Se connecter' }}
+    </button>
+
+    @if (mode() === 'login') {
+      <p class="hint">Compte admin de démo : <code>admin&#64;admin.com</code> / <code>admin123</code></p>
+    }
+  </div>
+</div>

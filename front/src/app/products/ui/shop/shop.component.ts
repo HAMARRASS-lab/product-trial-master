@@ -1,14 +1,25 @@
 import {Component, computed, inject, OnInit, signal} from '@angular/core';
 import {ProductsService} from "../../data-access/products.service";
 import {Product} from "../../data-access/product.model";
+import {DecimalPipe} from "@angular/common";
 
+const CATEGORY_ICONS: Record<string, string> = {
+  Electronics: "pi-desktop",
+  Accessories: "pi-clock",
+  Fitness: "pi-heart",
+  Clothing: "pi-shopping-bag",
+};
 
-
+const STOCK_LABELS: Record<Product["inventoryStatus"], string> = {
+  INSTOCK: "En stock",
+  LOWSTOCK: "Stock faible",
+  OUTOFSTOCK: "Rupture",
+};
 
 @Component({
   selector: 'app-shop',
   standalone: true,
-  imports: [],
+  imports: [DecimalPipe],
   templateUrl: './shop.component.html',
   styleUrl: './shop.component.css'
 })
@@ -54,6 +65,14 @@ export class ShopComponent implements OnInit{
     if (this.currentPage() < totalPages) {
       this.currentPage.update(value => value + 1);
     }
+  }
+
+  categoryIcon(category: string): string {
+    return CATEGORY_ICONS[category] ?? "pi-box";
+  }
+
+  stockLabel(status: Product["inventoryStatus"]): string {
+    return STOCK_LABELS[status] ?? status;
   }
 
   protected readonly Math = Math;

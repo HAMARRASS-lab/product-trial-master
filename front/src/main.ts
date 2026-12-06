@@ -3,8 +3,10 @@ import { enableProdMode, importProvidersFrom } from "@angular/core";
 import { registerLocaleData } from "@angular/common";
 import {
   provideHttpClient,
+  withInterceptors,
   withInterceptorsFromDi,
 } from "@angular/common/http";
+import { authInterceptor } from "app/auth/auth.interceptor";
 import localeFr from "@angular/common/locales/fr";
 import { BrowserModule, bootstrapApplication } from "@angular/platform-browser";
 import { provideAnimations } from "@angular/platform-browser/animations";
@@ -24,6 +26,7 @@ bootstrapApplication(AppComponent, {
     importProvidersFrom(BrowserModule),
     provideHttpClient(
       withInterceptorsFromDi(),
+      withInterceptors([authInterceptor]),
     ),
     provideAnimations(),
     provideRouter(APP_ROUTES),

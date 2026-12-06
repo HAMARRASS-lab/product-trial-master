@@ -1,26 +1,42 @@
-<p-toolbar [style]="{ height: '100px' }">
-  <div class="p-toolbar-group-start">
-    <img src="assets/icons/icon-72x72.png" alt="logo"/>
+<header class="app-header">
+  <a class="brand" [routerLink]="['/home']">
+    <img src="assets/icons/icon-72x72.png" alt="logo" />
+    <span class="brand-name">{{ title }}</span>
+  </a>
+
+  <div class="header-actions">
+    @if (auth.isLoggedIn()) {
+      <div class="user-chip" [title]="auth.email()">
+        <i class="pi pi-user"></i>
+        <span class="user-email">{{ auth.email() }}</span>
+        @if (auth.isAdmin()) {
+          <span class="role-tag">Admin</span>
+        }
+      </div>
+      <button class="icon-button" (click)="auth.logout()" aria-label="Se déconnecter" title="Se déconnecter">
+        <i class="pi pi-sign-out"></i>
+      </button>
+      <a class="cart-button" [routerLink]="['/list-shopping-cart']" aria-label="Panier">
+        <i class="pi pi-shopping-cart"></i>
+        <span class="cart-label">Panier</span>
+        @if (totalProductQuantity > 0) {
+          <span class="cart-badge">{{ totalProductQuantity }}</span>
+        }
+      </a>
+    } @else {
+      <a class="cart-button" [routerLink]="['/login']">
+        <i class="pi pi-sign-in"></i>
+        <span>Connexion</span>
+      </a>
+    }
   </div>
-  <div class="p-toolbar-group-center">
-    {{ title }}
-  </div>
-  <div class="p-toolbar-group-end cart-container" [routerLink]="['/list-shopping-cart']">
-    <i class="pi pi-shopping-cart" style="font-size: 2rem;"></i>
-    <span class="cart-badge">{{ totalProductQuantity }}</span> <!-- Dynamic number -->
-  </div>
-</p-toolbar>
-<p-splitter
-  [panelSizes]="[20, 80]"
-  [style]="{ height: 'calc(100vh - 100px)' }">
-  <ng-template pTemplate>
-    <div class="w-full">
-      <app-panel-menu/>
-    </div>
-  </ng-template>
-  <ng-template pTemplate>
-    <div class="w-full app-content">
-      <router-outlet></router-outlet>
-    </div>
-  </ng-template>
-</p-splitter>
+</header>
+
+<div class="app-layout">
+  <aside class="app-sidebar">
+    <app-panel-menu />
+  </aside>
+  <main class="app-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

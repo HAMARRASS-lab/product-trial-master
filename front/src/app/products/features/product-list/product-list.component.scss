@@ -1,5 +1,93 @@
 :host {
-    display: block;
-    height: 100%;
-    overflow: auto;
+  display: block;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+
+  h1 {
+    margin: 0 0 4px;
+    font-size: 1.8rem;
+  }
+
+  p {
+    margin: 0;
+    color: var(--secondary-font-color);
+  }
+}
+
+:host ::ng-deep .p-dataview .p-dataview-content {
+  background: transparent;
+  padding: 0;
+}
+
+.admin-list {
+  border-radius: var(--radius-md);
+  background: var(--primary-bg-color-light);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.admin-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-color);
+  transition: background 0.15s;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  &:hover {
+    background: var(--primary-bg-color);
+  }
+}
+
+.row-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--primary-color-soft);
+  color: var(--primary-color);
+}
+
+.row-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.row-category {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--secondary-font-color);
+}
+
+.row-name {
+  font-weight: 600;
+  color: var(--heading-color);
+}
+
+.row-price {
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+.row-actions {
+  display: flex;
+  gap: 4px;
 }

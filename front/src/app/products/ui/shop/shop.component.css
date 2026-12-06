@@ -1,100 +1,148 @@
-.product-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  padding: 20px;
-  justify-content: center;
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 24px;
 }
+
 .product-card {
-  width: 250px;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  padding: 16px;
-  background: #fff;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  background: var(--primary-bg-color-light);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
-.product-title {
-  font-size: 18px;
-  font-weight: bold;
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
 }
+
+.product-media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 150px;
+  background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+}
+
+.product-media[data-category="Electronics"] { background: linear-gradient(135deg, #e0f2fe, #c7d2fe); }
+.product-media[data-category="Accessories"] { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+.product-media[data-category="Fitness"] { background: linear-gradient(135deg, #dcfce7, #bbf7d0); }
+.product-media[data-category="Clothing"] { background: linear-gradient(135deg, #fce7f3, #fbcfe8); }
+
+.product-media .pi {
+  font-size: 3rem;
+  color: rgba(15, 23, 42, 0.55);
+}
+
+.stock-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.stock-badge.instock { background: var(--success-soft); color: var(--success-color); }
+.stock-badge.lowstock { background: var(--warn-soft); color: var(--warn-color); }
+.stock-badge.outofstock { background: var(--error-soft); color: var(--error-color); }
+
+.product-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px;
+}
+
 .product-category {
-  font-size: 14px;
-  color: gray;
-}
-.product-price {
-  font-size: 16px;
-  color: #4CAF50;
-  font-weight: bold;
-}
-.product-description {
-  font-size: 14px;
-  margin-top: 8px;
-}
-.cart-container {
-  margin-top: 20px;
-}
-.cart-item {
-  display: flex;
-  justify-content: space-between;
-  padding: 10px;
-  border-bottom: 1px solid #ddd;
-}
-
-.product-quantity {
-  font-size: 14px;
-  color: gray;
-}
-
-
-/*Display Pagination*/
-
-.product-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.product-card {
-  background: white;
-  padding: 15px;
-  border-radius: 8px;
-  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
-  width: 30%;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary-color);
 }
 
 .product-title {
-  font-size: 18px;
-  font-weight: bold;
+  margin: 6px 0 8px;
+  font-size: 1.1rem;
 }
 
-.product-category,
-.product-price,
 .product-description {
-  font-size: 14px;
-  color: gray;
+  flex: 1;
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--secondary-font-color);
 }
 
-button {
-  background: #007bff;
-  color: white;
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.product-price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--heading-color);
+}
+
+.add-button,
+.page-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   border: none;
-  padding: 10px;
-  border-radius: 5px;
+  border-radius: 999px;
+  font-weight: 600;
   cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
 }
 
-button:disabled {
-  background: lightgray;
-  cursor: not-allowed;
+.add-button {
+  padding: 9px 16px;
+  background: var(--primary-color);
+  color: #fff;
 }
+
+.add-button:hover { background: var(--primary-color-hover); }
+.add-button:active { transform: scale(0.96); }
 
 .pagination {
   display: flex;
+  align-items: center;
   justify-content: center;
-  margin-top: 20px;
+  gap: 16px;
+  margin-top: 32px;
 }
 
-.pagination button {
-  margin: 0 10px;
+.page-button {
+  padding: 9px 18px;
+  background: var(--primary-bg-color-light);
+  color: var(--heading-color);
+  border: 1px solid var(--border-color);
 }
 
+.page-button:hover:not(:disabled) { background: var(--secondary-bg-color); }
+
+.page-button:disabled {
+  color: var(--disabled-text);
+  cursor: not-allowed;
+}
+
+.page-indicator {
+  font-weight: 600;
+  color: var(--secondary-font-color);
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--secondary-font-color);
+}

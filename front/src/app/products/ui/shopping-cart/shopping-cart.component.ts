@@ -1,11 +1,13 @@
 import {Component, EventEmitter, inject, OnInit, Output} from '@angular/core';
 import {ProductsService} from "../../data-access/products.service";
 import {Product} from "../../data-access/product.model";
+import {DecimalPipe} from "@angular/common";
+import {RouterLink} from "@angular/router";
 
 @Component({
   selector: 'app-shopping-cart',
   standalone: true,
-  imports: [],
+  imports: [DecimalPipe, RouterLink],
   templateUrl: './shopping-cart.component.html',
   styleUrl: './shopping-cart.component.css'
 })

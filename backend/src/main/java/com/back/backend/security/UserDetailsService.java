@@ -17,7 +17,7 @@ public class UserDetailsService implements org.springframework.security.core.use
     
     @Autowired
     private UserRepository userRepository;
-
+    
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
        User appUser = userRepository.findUserByEmail(email);

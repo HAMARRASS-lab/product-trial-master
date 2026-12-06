@@ -4,11 +4,6 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.springframework.security.core.GrantedAuthority;
-
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.stream.Collectors;
 
 @Entity
 @Table(name = "users")
@@ -28,8 +23,4 @@ public class User {
     private String authorities;
 
 
-
 }
-
-
-

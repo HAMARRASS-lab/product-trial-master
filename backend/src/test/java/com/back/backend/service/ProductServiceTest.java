@@ -2,6 +2,7 @@ package com.back.backend.service;
 
 import com.back.backend.entities.Product;
 import com.back.backend.enums.InventoryStatus;
+import com.back.backend.exception.ProductException;
 import com.back.backend.repository.ProductRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.Assertions;
@@ -13,6 +14,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.http.HttpStatus;
 
 import java.util.Arrays;
 import java.util.List;
@@ -91,8 +93,11 @@ public class ProductServiceTest {
     @Test
     public void testUpdateProductNotFound() {
         Mockito.when(productRepository.findById(1L)).thenReturn(Optional.empty());
-        Product updated = productService.updateProduct(1L, product);
-        Assertions.assertNull(updated);
+        ProductException exception = Assertions.assertThrows(
+                ProductException.class,
+                () -> productService.updateProduct(1L, product));
+        assertEquals(HttpStatus.NOT_FOUND.value(), exception.getHttpStatus());
+        Mockito.verify(productRepository, Mockito.never()).save(ArgumentMatchers.any());
     }
 
     @Test

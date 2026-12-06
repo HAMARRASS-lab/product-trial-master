@@ -39,7 +39,7 @@ public class ProductService {
         if (products.isEmpty()) {
             throw new ProductValidationException("There are no products.");
         }
-        return productRepository.findAll();
+        return products;
     }
 
     public void deleteProductById(Long id) {

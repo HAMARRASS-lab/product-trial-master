@@ -1,6 +1,16 @@
-<p-card header="Bienvenue" class="block m-2 text-center">
-  <p class="m-0">
-      Bienvenue sur {{ appTitle }} !
-  </p>
-</p-card>
+<section class="hero">
+  <div class="hero-text">
+    <span class="hero-eyebrow">Nouvelle collection</span>
+    <h1>Bienvenue sur {{ appTitle }}</h1>
+    <p>Découvrez nos produits sélectionnés avec soin : électronique, accessoires, sport et mode.</p>
+    <a class="hero-cta" routerLink="/list-shopping-cart">
+      Voir mon panier <i class="pi pi-arrow-right"></i>
+    </a>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <i class="pi pi-shopping-bag"></i>
+  </div>
+</section>
+
+<h2 class="section-title">Nos produits</h2>
 <app-shop></app-shop>

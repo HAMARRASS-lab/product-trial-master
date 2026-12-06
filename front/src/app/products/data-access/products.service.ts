@@ -1,7 +1,13 @@
 import {inject, Injectable, signal} from "@angular/core";
 import {Product} from "./product.model";
 import {HttpClient} from "@angular/common/http";
-import {catchError, Observable, of, tap} from "rxjs";
+import {catchError, map, Observable, of, tap} from "rxjs";
+
+/** Fields the backend generates itself and rejects in the wrong format. */
+function toPayload(product: Product) {
+  const { id, createdAt, updatedAt, ...rest } = product;
+  return rest;
+}
 
 @Injectable({
   providedIn: "root"
@@ -9,7 +15,7 @@ import {catchError, Observable, of, tap} from "rxjs";
 export class ProductsService {
 
   private readonly http = inject(HttpClient);
-  private readonly path = "/api/products";
+  private readonly path = "/api";
 
   private readonly _products = signal<Product[]>([]);
 
@@ -23,40 +29,41 @@ export class ProductsService {
   }
 
   public get(): Observable<Product[]> {
-    return this.http.get<Product[]>(this.path).pipe(
-      catchError((error) => {
-        return this.http.get<Product[]>("assets/products.json");
-      }),
+    return this.http.get<Product[]>(`${this.path}/products`).pipe(
+      // The backend answers 500 when the catalogue is empty.
+      catchError(() => of([] as Product[])),
       tap((products) => this._products.set(products)),
     );
   }
 
   public create(product: Product): Observable<boolean> {
-    return this.http.post<boolean>(this.path, product).pipe(
-      catchError(() => {
-        return of(true);
-      }),
-      tap(() => this._products.update(products => [product, ...products])),
+    const payload = {
+      ...toPayload(product),
+      // `code` is unique in the database, so never send an empty one.
+      code: product.code || `P-${Date.now().toString(36).toUpperCase()}`,
+    };
+    return this.http.post<Product>(`${this.path}/addProduct`, payload).pipe(
+      tap((created) => this._products.update(products => [created, ...products])),
+      map(() => true),
+      catchError(() => of(false)),
     );
   }
 
   public update(product: Product): Observable<boolean> {
-    return this.http.patch<boolean>(`${this.path}/${product.id}`, product).pipe(
-      catchError(() => {
-        return of(true);
-      }),
-      tap(() => this._products.update(products => {
-        return products.map(p => p.id === product.id ? product : p)
-      })),
+    return this.http.put<Product>(`${this.path}/products/${product.id}`, toPayload(product)).pipe(
+      tap((updated) => this._products.update(products =>
+        products.map(p => p.id === updated.id ? updated : p)
+      )),
+      map(() => true),
+      catchError(() => of(false)),
     );
   }
 
   public delete(productId: number): Observable<boolean> {
-    return this.http.delete<boolean>(`${this.path}/${productId}`).pipe(
-      catchError(() => {
-        return of(true);
-      }),
+    return this.http.delete<void>(`${this.path}/deleteProduct/${productId}`).pipe(
       tap(() => this._products.update(products => products.filter(product => product.id !== productId))),
+      map(() => true),
+      catchError(() => of(false)),
     );
   }
 }

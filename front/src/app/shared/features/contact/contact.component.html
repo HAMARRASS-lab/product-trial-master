@@ -1,21 +1,42 @@
-<p-card header="Contact" class="block m-2 text-center">
-</p-card>
-<form [formGroup]="contactForm" (ngSubmit)="submitForm()" class="contact-form">
-  <div class="form-group">
-    <label for="email">Email</label>
-    <input id="email" type="email" formControlName="email" required>
-    <div class="error" *ngIf="contactForm.get('email')?.invalid">Email invalide</div>
+<div class="contact-page">
+  <div class="contact-card">
+    <div class="contact-header">
+      <div class="contact-icon"><i class="pi pi-envelope"></i></div>
+      <h1>Contactez-nous</h1>
+      <p>Une question sur un produit ou une commande ? Écrivez-nous, nous vous répondrons rapidement.</p>
+    </div>
+
+    <form [formGroup]="contactForm" (ngSubmit)="submitForm()" class="contact-form">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" placeholder="vous@exemple.com" required
+               [class.invalid]="contactForm.get('email')?.invalid && contactForm.get('email')?.touched">
+        @if (contactForm.get('email')?.invalid && contactForm.get('email')?.touched) {
+          <div class="error">Email invalide</div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" formControlName="message" rows="5" placeholder="Votre message…" required
+                  [class.invalid]="contactForm.get('message')?.invalid && contactForm.get('message')?.touched"></textarea>
+        <div class="field-footer">
+          @if (contactForm.get('message')?.invalid && contactForm.get('message')?.touched) {
+            <div class="error">Le message est requis et doit être inférieur à 300 caractères</div>
+          }
+          <span class="counter">{{ contactForm.get('message')?.value?.length ?? 0 }} / 300</span>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-button" [disabled]="!contactForm.valid">
+        <i class="pi pi-send"></i> Envoyer
+      </button>
+    </form>
+
+    @if (messageSent) {
+      <div class="success-message">
+        <i class="pi pi-check-circle"></i> Demande de contact envoyée avec succès
+      </div>
+    }
   </div>
-
-  <div class="form-group">
-    <label for="message">Message</label>
-    <textarea id="message" formControlName="message" rows="4" required></textarea>
-    <div class="error" *ngIf="contactForm.get('message')?.invalid">Le message est requis et doit être inférieur à 300 caractères</div>
-  </div>
-
-  <button type="submit" class="btn btn-primary" [disabled]="!contactForm.valid">
-    Envoyer
-  </button>
-
-</form>
-<div *ngIf="messageSent" class="success-message"   >Demande de contact envoyée avec succès</div>
+</div>

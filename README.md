@@ -1,210 +1,109 @@
-# Alten E-commerce Project Documentation
+# Consignes
 
-This document describes how to set up and test the Alten e-commerce website application, comprising a front-end and back-end system.
+- Vous êtes développeur front-end : vous devez réaliser les consignes décrites dans le chapitre [Front-end](#Front-end)
 
-## Project Structure
-```
-product-trial-master/
-├── front (Angular Front-end)
-└── backend (Spring Boot Back-end)
-```
+- Vous êtes développeur back-end : vous devez réaliser les consignes décrites dans le chapitre [Back-end](#Back-end) (*)
 
----
+- Vous êtes développeur full-stack : vous devez réaliser les consignes décrites dans le chapitre [Front-end](#Front-end) et le chapitre [Back-end](#Back-end) (*)
 
-## Front-end Setup
+(*) Afin de tester votre API, veuillez proposer une stratégie de test appropriée.
 
-**Technologies Used:**
-- Angular (latest version)
-- TypeScript
-- HTML5 & CSS3
-- Bootstrap (optional)
+## Front-end
 
-### Installation and Launch
+Le site de e-commerce d'Alten a besoin de s'enrichir de nouvelles fonctionnalités.
 
-Navigate to the front-end directory:
+### Partie 1 : Shop
 
-```bash
-cd product-trial-master/front
-npm install
-ng serve --open
-```
+- Afficher toutes les informations pertinentes d'un produit sur la liste
+- Permettre d'ajouter un produit au panier depuis la liste 
+- Permettre de supprimer un produit du panier
+- Afficher un badge indiquant la quantité de produits dans le panier
+- Permettre de visualiser la liste des produits qui composent le panier.
 
----
+### Partie 2
 
-## Back-end Setup
+- Créer un nouveau point de menu dans la barre latérale ("Contact")
+- Créer une page "Contact" affichant un formulaire
+- Le formulaire doit permettre de saisir son email, un message et de cliquer sur "Envoyer"
+- Email et message doivent être obligatoirement remplis, message doit être inférieur à 300 caractères.
+- Quand le message a été envoyé, afficher un message à l'utilisateur : "Demande de contact envoyée avec succès".
 
-### Technologies
-- Java 17
-- Spring Boot
-- Docker
+### Bonus : 
 
-### Run the Application
+- Ajouter un système de pagination et/ou de filtrage sur la liste des produits
+- On doit pouvoir visualiser et ajuster la quantité des produits depuis la liste et depuis le panier 
 
-**With Docker Compose:**
-```bash
-docker-compose up --build
-```
+## Back-end
 
-**Manually (without compose):**
-```bash
-docker build -t backend-app .
-docker run -p 8080:8080 backend-app
-```
+### Partie 1
 
----
+Développer un back-end permettant la gestion de produits définis plus bas.
+Vous pouvez utiliser la technologie de votre choix parmi la liste suivante :
 
-## Testing the APIs
+- Node.js/Express
+- Java/Spring Boot
+- C#/.net Core
+- PHP/Symphony : Utilisation d'API Platform interdite
 
-You can test the APIs using one of two methods:
 
-### Method 1: IntelliJ HTTP Client
+Le back-end doit gérer les API suivantes : 
 
-Create HTTP requests in IntelliJ: `Tools → HTTP Client → Create request`
+| Resource           | POST                  | GET                            | PATCH                                    | PUT | DELETE           |
+| ------------------ | --------------------- | ------------------------------ | ---------------------------------------- | --- | ---------------- |
+| **/products**      | Create a new product  | Retrieve all products          | X                                        | X   |     X            |
+| **/products/:id**  | X                     | Retrieve details for product 1 | Update details of product 1 if it exists | X   | Remove product 1 |
 
-**Example requests:**
+Un produit a les caractéristiques suivantes : 
 
-#### Admin Login
-```http
-POST http://localhost:8080/auth/login
-Content-Type: application/x-www-form-urlencoded
-
-email=admin@admin.com&password=admin123
-```
-
-#### User Login
-```http
-POST http://localhost:8080/auth/login
-Content-Type: application/x-www-form-urlencoded
-
-email=hamza@gmail.com&password=1234
-```
-
-#### Add User Account
-```http
-POST http://localhost:8080/addUserAccount
-Content-Type: application/json
-
-{
-  "username": "username",
-  "firstname": "hamarras",
-  "email": "hamza@gmail.com",
-  "password": "1234"
+``` typescript
+class Product {
+  id: number;
+  code: string;
+  name: string;
+  description: string;
+  image: string;
+  category: string;
+  price: number;
+  quantity: number;
+  internalReference: string;
+  shellId: number;
+  inventoryStatus: "INSTOCK" | "LOWSTOCK" | "OUTOFSTOCK";
+  rating: number;
+  createdAt: number;
+  updatedAt: number;
 }
 ```
 
-#### Products Management
+Le back-end créé doit pouvoir gérer les produits dans une base de données SQL/NoSQL ou dans un fichier json.
 
-**Get Products:**
-```http
-GET http://localhost:8080/api/products
-Accept: application/json
-Authorization: Bearer <TOKEN>
-```
+### Partie 2
 
-**Add Product:**
-```http
-POST http://localhost:8080/api/addProduct
-Content-Type: application/json
-Authorization: Bearer <ADMIN_TOKEN>
+- Imposer à l'utilisateur de se connecter pour accéder à l'API.
+  La connexion doit être gérée en utilisant un token JWT.  
+  Deux routes devront être créées :
+  * [POST] /account -> Permet de créer un nouveau compte pour un utilisateur avec les informations fournies par la requête.   
+    Payload attendu : 
+    ```
+    {
+      username: string,
+      firstname: string,
+      email: string,
+      password: string
+    }
+    ```
+  * [POST] /token -> Permet de se connecter à l'application.  
+    Payload attendu :  
+    ```
+    {
+      email: string,
+      password: string
+    }
+    ```
+    Une vérification devra être effectuée parmi tout les utilisateurs de l'application afin de connecter celui qui correspond aux infos fournies. Un token JWT sera renvoyé en retour de la reqûete.
+- Faire en sorte que seul l'utilisateur ayant le mail "admin@admin.com" puisse ajouter, modifier ou supprimer des produits. Une solution simple et générique devra être utilisée. Il n'est pas nécessaire de mettre en place une gestion des accès basée sur les rôles.
+- Ajouter la possibilité pour un utilisateur de gérer un panier d'achat pouvant contenir des produits.
+- Ajouter la possibilité pour un utilisateur de gérer une liste d'envie pouvant contenir des produits.
 
-{
-  "code": "P012",
-  "name": "Redmi124",
-  "description": "High-end gaming laptop",
-  "image": "laptop.jpg",
-  "category": "Electronics",
-  "price": 1500,
-  "quantity": 10,
-  "internalReference": "LTP-001",
-  "shellId": 1,
-  "rating": 10,
-  "inventoryStatus": "INSTOCK"
-}
-```
+## Bonus
 
-**Update Product:**
-```http
-PUT http://localhost:8080/api/products/1
-Content-Type: application/json
-Authorization: Bearer <ADMIN_TOKEN>
-
-{
-  "code": "P012",
-  "name": "IPHONE 13",
-  "description": "High-end gaming laptop",
-  "image": "laptop.jpg",
-  "category": "TEST",
-  "price": 1500,
-  "quantity": 10,
-  "internalReference": "LTP-001",
-  "shellId": 1,
-  "rating": 10,
-  "inventoryStatus": "INSTOCK"
-}
-```
-
-**Delete Product:**
-```http
-DELETE http://localhost:8080/api/deleteProduct/2
-Authorization: Bearer <ADMIN_TOKEN>
-```
-
-#### Shopping Cart & Wishlist (User)
-
-- **Add to Cart:**
-  ```http
-  POST http://localhost:8080/api/cart/add/{productId}
-  Authorization: Bearer <USER_TOKEN>
-  ```
-
-- **View Cart:**
-  ```http
-  GET http://localhost:8080/api/cart
-  Authorization: Bearer <USER_TOKEN>
-  ```
-
-- **Remove from Cart:**
-  ```http
-  DELETE http://localhost:8080/api/cart/remove/{productId}
-  Authorization: Bearer <USER_TOKEN>
-  ```
-
-- **Add to Wishlist:**
-  ```http
-  POST http://localhost:8080/api/wishlist/add/{productId}
-  Authorization: Bearer <USER_TOKEN>
-  ```
-
-- **View Wishlist:**
-  ```http
-  GET http://localhost:8080/api/wishlist
-  Authorization: Bearer <USER_TOKEN>
-  ```
-
-### Method 2: Swagger UI
-
-Access Swagger UI at:
-[http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html)
-
-**Swagger Steps:**
-1. Login with Admin credentials:
-   - Email: `admin@admin.com`
-   - Password: `admin123`
-
-2. Click **Authorize**, and paste the token from login.
-3. Test API endpoints via Swagger interface.
-
----
-
-### User Roles & Actions Summary
-
-- **Admin:**
-  - Login
-  - Add/Delete/Update Products
-  - Create user accounts
-
-- **User:**
-  - Login
-  - Manage shopping cart
-  - Manage wishlist
-
+Vous pouvez ajouter des tests Postman ou Swagger pour valider votre API

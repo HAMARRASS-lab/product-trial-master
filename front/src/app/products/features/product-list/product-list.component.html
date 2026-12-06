@@ -1,28 +1,38 @@
-<h1 class="text-center">Liste des produits</h1>
-
-<p-button label="Créer produit" (onClick)="onCreate()" class="block text-center"/>
+<div class="page-header">
+  <div>
+    <h1>Gestion des produits</h1>
+    <p>{{ products().length }} produit(s) au catalogue</p>
+  </div>
+  <p-button label="Créer produit" icon="pi pi-plus" [rounded]="true" (onClick)="onCreate()" />
+</div>
 
 <p-dataView #dv [value]="products()">
-    <ng-template pTemplate="list" let-products>
-        @for (product of products; track product) {
-            <p-card class="block mb-2">
-                <span class="font-medium text-secondary text-sm">{{ product.category }}</span>
-                <div class="text-lg font-medium text-900 mt-2">{{ product.name }}</div>
-
-                <ng-template pTemplate="footer">
-                    <div class="flex gap-3 mt-1">
-                        <p-button label="Modifier" severity="secondary" (onClick)="onUpdate(product)"/>
-                        <p-button label="Supprimer" severity="danger" (onClick)="onDelete(product)" />
-                    </div>
-                </ng-template>
-            </p-card>
-        }
-    </ng-template>
+  <ng-template pTemplate="list" let-products>
+    <div class="admin-list">
+      @for (product of products; track product.id) {
+        <div class="admin-row">
+          <div class="row-icon"><i class="pi pi-box"></i></div>
+          <div class="row-info">
+            <span class="row-category">{{ product.category }}</span>
+            <span class="row-name">{{ product.name }}</span>
+          </div>
+          <span class="row-price">{{ product.price | number: '1.2-2' }} €</span>
+          <div class="row-actions">
+            <p-button icon="pi pi-pencil" severity="secondary" [rounded]="true" [text]="true"
+                      (onClick)="onUpdate(product)" ariaLabel="Modifier" />
+            <p-button icon="pi pi-trash" severity="danger" [rounded]="true" [text]="true"
+                      (onClick)="onDelete(product)" ariaLabel="Supprimer" />
+          </div>
+        </div>
+      }
+    </div>
+  </ng-template>
 </p-dataView>
 
 <p-dialog [(visible)]="isDialogVisible"
-    [style]="{ width: '50vw' }"
-    header="Ajout/Edition produit">
+    [modal]="true"
+    [style]="{ width: '520px', maxWidth: '95vw' }"
+    [header]="isCreation ? 'Nouveau produit' : 'Modifier le produit'">
     <app-product-form
         [product]="editedProduct()"
         (save)="onSave($event)"

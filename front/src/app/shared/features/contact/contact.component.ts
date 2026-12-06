@@ -1,7 +1,5 @@
 import {Component} from "@angular/core";
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from "@angular/forms";
-import {CardModule} from "primeng/card";
-import {NgIf} from "@angular/common";
 
 @Component({
   selector: 'app-contact',
@@ -9,8 +7,6 @@ import {NgIf} from "@angular/common";
   standalone: true,
   imports: [
     ReactiveFormsModule,
-    CardModule,
-    NgIf
   ],
   styleUrls: ['./contact.component.css']
 })

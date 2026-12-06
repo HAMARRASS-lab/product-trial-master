@@ -1,19 +1,41 @@
-<div class="product-container" >
-  @for (product of paginatedProducts(); track product) {
-    <div class="product-card">
-      <div class="product-title">{{ product.name }}</div>
-      <div class="product-category">Catégorie: {{ product.category }}</div>
-      <div class="product-price">Prix: {{ product.price }}€</div>
-      <div class="product-description">{{ product.description }}</div>
-      <button  (click)="addToCart(product)">Ajouter au panier</button>
-    </div>
+<div class="product-grid">
+  @for (product of paginatedProducts(); track product.id) {
+    <article class="product-card">
+      <div class="product-media" [attr.data-category]="product.category">
+        <i [class]="'pi ' + categoryIcon(product.category)"></i>
+        @if (product.inventoryStatus) {
+          <span class="stock-badge" [class]="'stock-badge ' + product.inventoryStatus.toLowerCase()">
+            {{ stockLabel(product.inventoryStatus) }}
+          </span>
+        }
+      </div>
+      <div class="product-body">
+        <span class="product-category">{{ product.category }}</span>
+        <h3 class="product-title">{{ product.name }}</h3>
+        <p class="product-description">{{ product.description }}</p>
+        <div class="product-footer">
+          <span class="product-price">{{ product.price | number: '1.2-2' }} €</span>
+          <button class="add-button" (click)="addToCart(product)">
+            <i class="pi pi-cart-plus"></i> Ajouter
+          </button>
+        </div>
+      </div>
+    </article>
+  } @empty {
+    <p class="empty">Aucun produit disponible pour le moment.</p>
   }
 </div>
 
-<!-- Pagination Controls -->
-<div class="pagination">
-  <button (click)="previousPage()" [disabled]="currentPage() === 1"><< Précédent</button>
-  <span>Page {{ currentPage() }}</span>
-  <button (click)="nextPage()" [disabled]="currentPage() >= Math.ceil(products().length / pageSize())">Suivant >></button>
-</div>
-
+@if (products().length > pageSize()) {
+  <nav class="pagination">
+    <button class="page-button" (click)="previousPage()" [disabled]="currentPage() === 1">
+      <i class="pi pi-chevron-left"></i> Précédent
+    </button>
+    <span class="page-indicator">
+      Page {{ currentPage() }} / {{ Math.ceil(products().length / pageSize()) }}
+    </span>
+    <button class="page-button" (click)="nextPage()" [disabled]="currentPage() >= Math.ceil(products().length / pageSize())">
+      Suivant <i class="pi pi-chevron-right"></i>
+    </button>
+  </nav>
+}

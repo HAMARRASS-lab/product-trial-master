@@ -1,12 +1,15 @@
 package com.back.backend;
 
 import com.back.backend.entities.Product;
+import com.back.backend.entities.User;
 import com.back.backend.enums.InventoryStatus;
 import com.back.backend.repository.ProductRepository;
+import com.back.backend.repository.UserRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -39,6 +42,22 @@ public class BackendApplication {
 			}
 
 			productRepository.findAll().forEach(System.out::println);
+		};
+	}
+
+	@Bean
+	CommandLineRunner initData(UserRepository userRepository,
+							   PasswordEncoder passwordEncoder) {
+		return args -> {
+			User admin = userRepository.findUserByEmail("admin@admin.com");
+			if (admin == null) {
+				admin = new User();
+				admin.setUsername("admin");
+				admin.setEmail("admin@admin.com");
+				admin.setPassword(passwordEncoder.encode("admin123"));
+				admin.setAuthorities("ADMIN");
+				userRepository.save(admin);
+			}
 		};
 	}
 

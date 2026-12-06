@@ -2,6 +2,8 @@ package com.back.backend.service;
 
 import com.back.backend.entities.Product;
 import com.back.backend.enums.InventoryStatus;
+import com.back.backend.exception.ProductException;
+import com.back.backend.exception.ProductValidationException;
 import com.back.backend.repository.ProductRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,7 +20,6 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 
@@ -34,6 +35,10 @@ public class ProductService {
     }
 
     public List<Product> getAllProducts() {
+        List<Product> products = productRepository.findAll();
+        if (products.isEmpty()) {
+            throw new ProductValidationException("There are no products.");
+        }
         return productRepository.findAll();
     }
 
@@ -52,29 +57,23 @@ public class ProductService {
     }
 
     public Product updateProduct(Long id, Product productDetails) {
-        Optional<Product> existingProductOpt = productRepository.findById(id);
 
-        if (existingProductOpt.isPresent()) {
-            Product existingProduct = existingProductOpt.get();
+        Product existingProduct = productRepository.findById(id)
+                .orElseThrow(() -> new ProductException("Product not found with ID: " + id, HttpStatus.NOT_FOUND));
 
-            if (productDetails.getCode() != null) existingProduct.setCode(productDetails.getCode());
-            if (productDetails.getName() != null) existingProduct.setName(productDetails.getName());
-            if (productDetails.getDescription() != null)
-                existingProduct.setDescription(productDetails.getDescription());
-            if (productDetails.getImage() != null) existingProduct.setImage(productDetails.getImage());
-            if (productDetails.getCategory() != null) existingProduct.setCategory(productDetails.getCategory());
-            if (productDetails.getPrice() > 0) existingProduct.setPrice(productDetails.getPrice());
-            if (productDetails.getQuantity() >= 0) existingProduct.setQuantity(productDetails.getQuantity());
-            if (productDetails.getInternalReference() != null)
-                existingProduct.setInternalReference(productDetails.getInternalReference());
-            if (productDetails.getShellId() > 0) existingProduct.setShellId(productDetails.getShellId());
-            if (productDetails.getRating() > 0) existingProduct.setRating(productDetails.getRating());
-            if (productDetails.getInventoryStatus() != null)
-                existingProduct.setInventoryStatus(productDetails.getInventoryStatus());
+        existingProduct.setCode(productDetails.getCode());
+        existingProduct.setName(productDetails.getName());
+        existingProduct.setDescription(productDetails.getDescription());
+        existingProduct.setImage(productDetails.getImage());
+        existingProduct.setCategory(productDetails.getCategory());
+        existingProduct.setPrice(productDetails.getPrice());
+        existingProduct.setQuantity(productDetails.getQuantity());
+        existingProduct.setInternalReference(productDetails.getInternalReference());
+        existingProduct.setShellId(productDetails.getShellId());
+        existingProduct.setRating(productDetails.getRating());
+        existingProduct.setInventoryStatus(productDetails.getInventoryStatus());
 
-            return productRepository.save(existingProduct);
-        }
-        return null;
+        return productRepository.save(existingProduct);
     }
 
     public Product addProductImage(MultipartFile file, Long productId) throws IOException {

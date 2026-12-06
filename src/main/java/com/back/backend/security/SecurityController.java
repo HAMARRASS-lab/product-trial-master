@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -34,18 +33,18 @@ public class SecurityController {
       return authentication;
     }
 
-    @PostMapping("/login")
-    public Map<String , String > login(String username, String password) {
+    @PostMapping(path = "/login")
+    public Map<String , String > login(String email, String password) {
        Authentication authentication = authenticationManager.authenticate(
-               new UsernamePasswordAuthenticationToken(username, password)
+               new UsernamePasswordAuthenticationToken(email, password)
        );
         Instant instant = Instant.now();
-       //String scope= authentication.getAuthorities().stream().map(a->a.getAuthority()).collect(Collectors.joining(" "));
+
         String scope= authentication.getAuthorities().stream().map(GrantedAuthority::getAuthority).collect(Collectors.joining(" "));
         JwtClaimsSet jwtClaimsSet=JwtClaimsSet.builder()
                 .issuedAt(instant)
                 .expiresAt(instant.plus(10, ChronoUnit.MINUTES))
-                .subject(username)
+                .subject(email)
                 .claim("scope", scope)
                 .build();
 
